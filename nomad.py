@@ -1,4 +1,4 @@
-# Nomad: U4B-Protocol Tracker v1.021
+# Nomad: U4B-Protocol Tracker v1.022
 # (C) 2026 WSPR TV authors
 # License: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -111,6 +111,7 @@ class Tracker:
         self._config.voltage_cal
 
   def _wait_until(self, ts):
+    if ts - self._get_time() > 7200: machine.reset()  # unusually long wait
     while True:
       if self._watchdog: self._watchdog.feed()
       if self._get_time() >= ts: break

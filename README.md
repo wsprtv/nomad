@@ -249,7 +249,7 @@ function.
 ## GPS Power Optimization ##
 
 By default, Nomad powers on GPS whenever it is not transmitting, ensuring
-that the most up-to-date positions are sent. For battery operation, you 
+that the most up-to-date positions are sent. For battery operation, you
 can optionally specify `max_gps_runtime` to keep GPS
 powered off until the specified number of seconds before TX. A 
 recommended setting for battery operation is 180 (3 minutes).
@@ -370,7 +370,7 @@ or
 ```python
 def should_transmit(default_handler, get_voltage):
   # Skip cycle if battery voltage is too low
-  return default_handler() and get_voltage > 3.5
+  return default_handler() and get_voltage() > 3.5
 ```
 
 A number of Custom Telemetry examples are available
